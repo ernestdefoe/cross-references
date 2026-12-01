@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\CrossReferences\Api\Controller;
+namespace ErnestDefoe\CrossReferences\Api\Controller;
 
 use Flarum\Discussion\Discussion;
 use Flarum\Http\RequestUtil;

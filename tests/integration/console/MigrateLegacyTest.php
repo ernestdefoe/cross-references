@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\CrossReferences\Tests\integration\console;
+namespace ErnestDefoe\CrossReferences\Tests\integration\console;
 
 use Carbon\Carbon;
 use Flarum\Discussion\Discussion;

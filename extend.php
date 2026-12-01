@@ -1,15 +1,15 @@
 <?php
 
-use Ernestdefoe\CrossReferences\Api\Controller\ListInboundReferencesController;
-use Ernestdefoe\CrossReferences\Api\Controller\ListTitlesController;
-use Ernestdefoe\CrossReferences\Console\MigrateLegacyCommand;
-use Ernestdefoe\CrossReferences\Formatter\ConfigureCrossReferences;
-use Ernestdefoe\CrossReferences\Formatter\ParseCrossReferences;
-use Ernestdefoe\CrossReferences\Formatter\RenderCrossReferences;
-use Ernestdefoe\CrossReferences\Listener\SyncReferencesOnPostSave;
-use Ernestdefoe\CrossReferences\Notification\DiscussionReferencedBlueprint;
-use Ernestdefoe\CrossReferences\Post\CrossReferenceEventPost;
-use Ernestdefoe\CrossReferences\Search\Filter\ReferencesFilter;
+use ErnestDefoe\CrossReferences\Api\Controller\ListInboundReferencesController;
+use ErnestDefoe\CrossReferences\Api\Controller\ListTitlesController;
+use ErnestDefoe\CrossReferences\Console\MigrateLegacyCommand;
+use ErnestDefoe\CrossReferences\Formatter\ConfigureCrossReferences;
+use ErnestDefoe\CrossReferences\Formatter\ParseCrossReferences;
+use ErnestDefoe\CrossReferences\Formatter\RenderCrossReferences;
+use ErnestDefoe\CrossReferences\Listener\SyncReferencesOnPostSave;
+use ErnestDefoe\CrossReferences\Notification\DiscussionReferencedBlueprint;
+use ErnestDefoe\CrossReferences\Post\CrossReferenceEventPost;
+use ErnestDefoe\CrossReferences\Search\Filter\ReferencesFilter;
 use Flarum\Extend;
 use Flarum\Post\Event\Posted;
 use Flarum\Post\Event\Revised;

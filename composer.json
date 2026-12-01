@@ -25,12 +25,13 @@
     },
     "autoload": {
         "psr-4": {
-            "Ernestdefoe\\CrossReferences\\": "src/"
-        }
+            "ErnestDefoe\\CrossReferences\\": "src/"
+        },
+        "files": ["compat.php"]
     },
     "autoload-dev": {
         "psr-4": {
-            "Ernestdefoe\\CrossReferences\\Tests\\": "tests/"
+            "ErnestDefoe\\CrossReferences\\Tests\\": "tests/"
         }
     },
     "extra": {

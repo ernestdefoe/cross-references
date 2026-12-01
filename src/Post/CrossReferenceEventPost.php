@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\CrossReferences\Post;
+namespace ErnestDefoe\CrossReferences\Post;
 
 use Carbon\Carbon;
 use Flarum\Post\AbstractEventPost;

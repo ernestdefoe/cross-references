@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\CrossReferences\Model;
+namespace ErnestDefoe\CrossReferences\Model;
 
 use Flarum\Database\AbstractModel;
 use Flarum\Discussion\Discussion;

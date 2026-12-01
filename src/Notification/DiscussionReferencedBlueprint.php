@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\CrossReferences\Notification;
+namespace ErnestDefoe\CrossReferences\Notification;
 
-use Ernestdefoe\CrossReferences\Model\CrossReference;
+use ErnestDefoe\CrossReferences\Model\CrossReference;
 use Flarum\Database\AbstractModel;
 use Flarum\Discussion\Discussion;
 use Flarum\Notification\AlertableInterface;

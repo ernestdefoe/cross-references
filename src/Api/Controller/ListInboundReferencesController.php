@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\CrossReferences\Api\Controller;
+namespace ErnestDefoe\CrossReferences\Api\Controller;
 
-use Ernestdefoe\CrossReferences\Model\CrossReference;
+use ErnestDefoe\CrossReferences\Model\CrossReference;
 use Flarum\Discussion\Discussion;
 use Flarum\Http\RequestUtil;
 use Flarum\Locale\TranslatorInterface;

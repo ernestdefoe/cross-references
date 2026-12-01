@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\CrossReferences\Listener;
+namespace ErnestDefoe\CrossReferences\Listener;
 
-use Ernestdefoe\CrossReferences\Job\SyncReferencesJob;
+use ErnestDefoe\CrossReferences\Job\SyncReferencesJob;
 use Flarum\Post\Event\Posted;
 use Flarum\Post\Event\Revised;
 use Illuminate\Contracts\Queue\Queue;

@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\CrossReferences\Formatter;
+namespace ErnestDefoe\CrossReferences\Formatter;
 
 use Flarum\Http\UrlGenerator;
 use s9e\TextFormatter\Configurator;

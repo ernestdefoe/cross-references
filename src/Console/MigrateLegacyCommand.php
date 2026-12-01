@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\CrossReferences\Console;
+namespace ErnestDefoe\CrossReferences\Console;
 
-use Ernestdefoe\CrossReferences\Job\SyncReferencesJob;
+use ErnestDefoe\CrossReferences\Job\SyncReferencesJob;
 use Flarum\Console\AbstractCommand;
 use Illuminate\Contracts\Container\Container;
 use Illuminate\Database\ConnectionInterface;

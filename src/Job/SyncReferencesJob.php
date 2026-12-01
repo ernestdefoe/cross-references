@@ -1,10 +1,10 @@
 <?php
 
-namespace Ernestdefoe\CrossReferences\Job;
+namespace ErnestDefoe\CrossReferences\Job;
 
-use Ernestdefoe\CrossReferences\Model\CrossReference;
-use Ernestdefoe\CrossReferences\Notification\DiscussionReferencedBlueprint;
-use Ernestdefoe\CrossReferences\Post\CrossReferenceEventPost;
+use ErnestDefoe\CrossReferences\Model\CrossReference;
+use ErnestDefoe\CrossReferences\Notification\DiscussionReferencedBlueprint;
+use ErnestDefoe\CrossReferences\Post\CrossReferenceEventPost;
 use Flarum\Discussion\Discussion;
 use Flarum\Notification\NotificationSyncer;
 use Flarum\Post\CommentPost;
@@ -22,7 +22,7 @@ use Psr\Log\LoggerInterface;
  * (for notifications) touch other discussions, so it runs on the queue rather
  * than inline on every post save.
  *
- * @see \Ernestdefoe\CrossReferences\Listener\SyncReferencesOnPostSave
+ * @see \ErnestDefoe\CrossReferences\Listener\SyncReferencesOnPostSave
  */
 class SyncReferencesJob extends AbstractJob
 {
