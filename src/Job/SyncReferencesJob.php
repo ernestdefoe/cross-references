@@ -346,10 +346,10 @@ class SyncReferencesJob extends AbstractJob
     {
         $eventPost = CrossReferenceEventPost::reply(
             targetDiscussionId: (int) $ref['discussionId'],
-            sourceUserId:       (int) $post->user_id,
+            sourceUserId: (int) $post->user_id,
             sourceDiscussionId: (int) $post->discussion_id,
-            sourcePostId:       (int) $post->id,
-            targetPostId:       $ref['postId'] !== null ? (int) $ref['postId'] : null,
+            sourcePostId: (int) $post->id,
+            targetPostId: $ref['postId'] !== null ? (int) $ref['postId'] : null,
         );
 
         // Direct save() is correct here — the post number IS assigned. Core's
