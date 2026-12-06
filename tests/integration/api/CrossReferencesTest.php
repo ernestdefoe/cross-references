@@ -19,7 +19,7 @@ class CrossReferencesTest extends TestCase
     {
         parent::setUp();
 
-        $this->extension('flarum-tags', 'ernestdefoe-cross-references');
+        $this->extension('flarum-tags', 'flarum-mentions', 'ernestdefoe-cross-references');
 
         $discussion = fn (int $id, string $title, int $user, array $extra = []) => $extra + [
             'id' => $id, 'title' => $title, 'slug' => strtolower(str_replace(' ', '-', $title)), 'created_at' => Carbon::now(),
@@ -160,6 +160,26 @@ class CrossReferencesTest extends TestCase
         $this->assertStringContainsString('title="Target discussion"', $html, 'A long title is cut off in the chip, so it is also the tooltip');
         $this->assertStringNotContainsString('Staff secrets', $html, 'A guest never sees a restricted title');
         $this->assertStringContainsString('CrossReference--hidden', $html);
+    }
+
+    #[Test]
+    public function a_mention_keeps_its_number_and_a_plain_number_still_references()
+    {
+        // `@"Name"#3` is a user mention and `@"Name"#p1` a post mention: their
+        // numbers are flarum/mentions', never discussion 3 or 1. A mention of a
+        // user who doesn't exist (yet: imported later, or deleted) is dropped
+        // by mentions, and its number must still not become a reference to
+        // discussion 4. A quoted "#1" is an ordinary reference.
+        $id = $this->reply(2, '@"target_author"#3 and @"target_author"#p1, @"Ghost"#4 and @“Ghost”#4.'."\n\n".'See "#1".');
+
+        $html = json_decode((string) $this->send($this->request('GET', "/api/posts/$id"))->getBody(), true)['data']['attributes']['contentHtml'];
+
+        $this->assertStringContainsString('UserMention', $html);
+        $this->assertStringContainsString('PostMention', $html);
+        $this->assertStringNotContainsString('data-cross-ref-id="3"', $html);
+        $this->assertStringNotContainsString('data-cross-ref-id="4"', $html);
+        $this->assertStringContainsString('data-cross-ref-id="1"', $html);
+        $this->assertSame([1], array_column($this->refs(), 'target_discussion_id'));
     }
 
     #[Test]

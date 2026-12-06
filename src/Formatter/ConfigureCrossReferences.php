@@ -4,6 +4,7 @@ namespace ErnestDefoe\CrossReferences\Formatter;
 
 use Flarum\Http\UrlGenerator;
 use s9e\TextFormatter\Configurator;
+use s9e\TextFormatter\Parser\Tag;
 
 /**
  * Registers the CROSSREF tag with the s9e/TextFormatter pipeline.
@@ -46,6 +47,18 @@ class ConfigureCrossReferences
         $tag->attributes->add('title')->required = false;
         $tag->attributes->add('visible')->required = false;
         $tag->attributes->add('postId')->required = false;
+
+        /**
+         * `@"Name"#123` is flarum/mentions' user mention: the number is a user
+         * id. When the user doesn't exist (yet), mentions drops its tag and
+         * the bare `#123` was left for us, so a mention became a link to
+         * discussion 123. A number right after `@"Name"` is never ours.
+         */
+        $tag->filterChain->append([self::class, 'dropMentionId'])
+            ->resetParameters()
+            ->addParameterByName('tag')
+            ->addParameterByName('text')
+            ->setJS('function(tag,text){if(/@["\u201C][^"\u201D\n]+["\u201D]$/.test(text.slice(Math.max(0,tag.getPos()-200),tag.getPos())))tag.invalidate()}');
 
         /**
          * Render parameter: the discussion route prefix
@@ -120,5 +133,19 @@ class ConfigureCrossReferences
             '/\B#(?<id>\d+)\b(?!\/p)/',
             self::TAG
         );
+    }
+
+    /** s9e tag filter: drops the tag for the id in `@"Name"#123` (a tag filter's return value is ignored). */
+    public static function dropMentionId(Tag $tag, string $text): void
+    {
+        // The last 200 bytes, starting on a whole UTF-8 character.
+        $start = max(0, $tag->getPos() - 200);
+        while ($start > 0 && (ord($text[$start]) & 0xC0) === 0x80) {
+            $start++;
+        }
+
+        if (preg_match('/@["\x{201C}][^"\x{201D}\n]+["\x{201D}]$/u', substr($text, $start, $tag->getPos() - $start))) {
+            $tag->invalidate();
+        }
     }
 }
