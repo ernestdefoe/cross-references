@@ -3,15 +3,12 @@ import { extend } from 'flarum/common/extend';
 import DiscussionPage from 'flarum/forum/components/DiscussionPage';
 
 import CrossRefSidebar from './components/CrossRefSidebar';
-import CrossReferenceEventPost from './components/CrossReferenceEventPost';
-import DiscussionReferencedNotification from './components/DiscussionReferencedNotification';
 import addPostNumberChip from './addPostNumberChip';
 import labelPreviewReferences from './labelPreviewReferences';
 
-app.initializers.add('ernestdefoe-cross-references', () => {
-  app.postComponents.crossReference = CrossReferenceEventPost;
-  app.notificationComponents.discussionReferenced = DiscussionReferencedNotification;
+export { default as extend } from './extend';
 
+app.initializers.add('ernestdefoe-cross-references', () => {
   addPostNumberChip();
   labelPreviewReferences();
 
